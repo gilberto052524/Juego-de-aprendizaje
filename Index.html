@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Juego Educativo Infantil</title>
+  <style>
+    body { font-family: sans-serif; background: #f0f8ff; margin: 0; padding: 0; text-align: center; }
+    h1 { background: #007ACC; color: white; padding: 20px 0; margin: 0; }
+    .menu, .contenido, .pregunta, .resultado { padding: 20px; }
+    .boton { background: #007ACC; color: white; padding: 10px 20px; margin: 10px; border: none; border-radius: 5px; cursor: pointer; }
+    .boton:hover { background: #005F99; }
+    .opciones button { margin: 5px; }
+  </style>
+</head>
+<body>
+
+  <h1>Juego Educativo Infantil</h1>
+  <div class="menu">
+    <p>¡Hola! ¿Qué te gustaría aprender hoy?</p>
+    <button class="boton" onclick="cargarCategoria('lectura')">📖 Leer y Comprender</button>
+    <button class="boton" onclick="cargarCategoria('biblia')">✝️ Biblia y Valores</button>
+    <button class="boton" onclick="cargarCategoria('historia')">🌍 Historia y Cultura</button>
+    <button class="boton" onclick="cargarCategoria('matematica')">➕ Matemáticas</button>
+    <button class="boton" onclick="cargarCategoria('vida')">💡 Entendimiento de la Vida</button>
+  </div>
+
+  <div class="contenido" id="contenido"></div>
+
+  <script>
+    const preguntas = {
+      lectura: [
+        { pregunta: "¿Cuál palabra rima con 'sol'?", opciones: ["Mar", "Gol", "Casa"], correcta: "Gol" },
+        { pregunta: "¿Qué animal hace 'miau'?", opciones: ["Perro", "Gato", "Vaca"], correcta: "Gato" }
+      ],
+      biblia: [
+        { pregunta: "¿Quién construyó el arca?", opciones: ["Moisés", "Noé", "David"], correcta: "Noé" },
+        { pregunta: "¿Dónde nació Jesús?", opciones: ["Jerusalén", "Belén", "Nazaret"], correcta: "Belén" }
+      ],
+      historia: [
+        { pregunta: "¿Quién descubrió América?", opciones: ["Cristóbal Colón", "Albert Einstein", "Simón Bolívar"], correcta: "Cristóbal Colón" }
+      ],
+      matematica: [
+        { pregunta: "¿Cuánto es 3 + 4?", opciones: ["5", "7", "8"], correcta: "7" },
+        { pregunta: "¿Cuánto es 10 - 6?", opciones: ["4", "5", "3"], correcta: "4" }
+      ],
+      vida: [
+        { pregunta: "¿Qué es la gratitud?", opciones: ["Dar las gracias", "Correr rápido", "Saltar alto"], correcta: "Dar las gracias" },
+        { pregunta: "¿Qué se debe hacer cuando alguien se cae?", opciones: ["Reírse", "Ayudarlo", "Ignorarlo"], correcta: "Ayudarlo" }
+      ]
+    };
+
+    let categoriaActual = '';
+    let indicePregunta = 0;
+
+    function cargarCategoria(cat) {
+      categoriaActual = cat;
+      indicePregunta = 0;
+      document.querySelector('.menu').style.display = 'none';
+      mostrarPregunta();
+    }
+
+    function mostrarPregunta() {
+      const contenedor = document.getElementById('contenido');
+      const datos = preguntas[categoriaActual][indicePregunta];
+      if (!datos) {
+        contenedor.innerHTML = `<h2>¡Felicidades! Completaste esta categoría 🎉</h2><button class="boton" onclick="volverMenu()">Volver al Menú</button>`;
+        return;
+      }
+      contenedor.innerHTML = `
+        <div class="pregunta">
+          <h2>${datos.pregunta}</h2>
+          <div class="opciones">
+            ${datos.opciones.map(op => `<button class="boton" onclick="verificar('${op}')">${op}</button>`).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function verificar(respuesta) {
+      const correcta = preguntas[categoriaActual][indicePregunta].correcta;
+      let mensaje = respuesta === correcta ? "✅ ¡Correcto!" : `❌ Incorrecto. La respuesta era: ${correcta}`;
+      document.getElementById('contenido').innerHTML += `
+        <div class="resultado"><p>${mensaje}</p><button class="boton" onclick="siguiente()">Siguiente</button></div>
+      `;
+      document.querySelectorAll(".opciones button").forEach(btn => btn.disabled = true);
+    }
+
+    function siguiente() {
+      indicePregunta++;
+      mostrarPregunta();
+    }
+
+    function volverMenu() {
+      document.querySelector('.menu').style.display = 'block';
+      document.getElementById('contenido').innerHTML = '';
+    }
+  </script>
+
+</body>
+</html>
